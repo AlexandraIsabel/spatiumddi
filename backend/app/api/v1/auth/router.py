@@ -1378,7 +1378,7 @@ async def _saml_start(provider: AuthProvider, request: Request, db: DB) -> Redir
         flow_token,
         max_age=_SAML_FLOW_TTL,
         httponly=True,
-        samesite="lax",
+        samesite="none",
         secure=request.url.scheme == "https",
         path="/api/v1/auth/",
     )
